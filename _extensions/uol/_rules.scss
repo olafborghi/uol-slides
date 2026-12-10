@@ -10,6 +10,7 @@
   --uol-soft: #{$uol-grey};
   --uol-accent: #{$uol-navy};
   --uol-accent2: #{$uol-red};
+  --uol-accent3: #{$uol-green};
   --uol-tint: #{$uol-tint};
   --uol-rule: #{$uol-ink};
   --uol-marker2: #{$uol-slate};
@@ -25,6 +26,7 @@
   --uol-soft: #{$uol-night-soft};
   --uol-accent: #{$uol-blue-light};
   --uol-accent2: #{$uol-terracotta};
+  --uol-accent3: #{$uol-green-light};
   --uol-tint: #{$uol-night-tint};
   --uol-rule: #{$uol-night-ink};
   --uol-marker2: #{$uol-night-grey};
@@ -59,6 +61,7 @@
 .reveal .slides section strong { font-weight: 700; color: var(--uol-accent); }
 .reveal .slides section .accent { color: var(--uol-accent); font-weight: 700; }
 .reveal .slides section .accent2 { color: var(--uol-accent2); font-weight: 700; }
+.reveal .slides section .accent3 { color: var(--uol-accent3); font-weight: 700; }
 .reveal .slides section .muted { color: var(--uol-muted); }
 .reveal .slides section .small { font-size: 0.8em; }
 .reveal .slides section .source,

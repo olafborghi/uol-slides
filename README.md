@@ -1,4 +1,4 @@
-# University of London slides for Quarto
+# Quarto Slide Template with UoL Branding
 
 A reveal.js slide template for Quarto. It has two themes:
 
@@ -12,7 +12,7 @@ The fonts (News Cycle, Lato and Fira Code), the University of London logo and th
 Run this from a new, empty folder:
 
 ```bash
-quarto use template path/to/uol-slides      # or, once on GitHub: quarto use template <you>/uol-slides
+quarto use template olafborghi/uol-slides      
 ```
 
 This copies `_extensions/` and `images/`, and saves `template.qmd` under the folder's name. Delete the slides you don't need and replace the placeholder images in `images/`.
@@ -30,6 +30,45 @@ To get both versions in one go, render the dark one to a separate file:
 quarto render talk.qmd                                                     # white version
 quarto render talk.qmd --to uol-dark-revealjs --output talk-dark.html      # dark version
 ```
+
+## Writing a deck
+
+A good starting header, which builds both versions:
+
+```yaml
+---
+title: "Main title with [blue words]{.accent} and [red words]{.accent2}"
+author: "Olaf Borghi"
+institute: "Centre for the Politics of Feelings · School of Advanced Study"
+format:
+  uol-revealjs: default                       # first format = the one Preview shows
+  uol-dark-revealjs:
+    output-file: talk-dark.html                # keeps the dark file separate
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+```
+
+- **Preview in Positron:** the Preview button (Cmd/Ctrl+Shift+K) shows the first format. For the other format, run *Quarto: Preview Format* from the Command Palette. Alternatively, `quarto preview talk.qmd` in the terminal re-renders every time you save.
+- **Both files:** `quarto render talk.qmd` builds both. While writing, comment out the format you don't need with `#` to halve the render time.
+- **Images:** keep pictures in `images/`. An image on its own under a slide title scales to fill the remaining space without cropping. `{.fill}` fills the full width and crops.
+- **Busy figures** (many panels, long legends): give them their own slide with the takeaway as the title, and put the bullets on the next slide. If figure and text must share a slide, cut the text to about three lines and add `.small` to the text column: `::: {.column width="32%" .small}`.
+- **Speaker notes:** `::: {.notes}` … `:::` on any slide. Press `S` while presenting.
+- **Slow R chunks:** add `freeze: auto` (or `cache: true`) under `execute:`.
+
+## Updating the design
+
+1. Change the template in this repository (by hand, or by asking Claude Code; see `CLAUDE.md`). Push it to GitHub.
+2. New decks get the change automatically through `quarto use template`.
+3. To update an existing deck, run this in the deck's folder and confirm the overwrite:
+
+   ```bash
+   quarto add <you>/uol-slides
+   ```
+
+   This replaces the deck's `_extensions/` folder and leaves your slides untouched.
 
 ## Layouts
 
@@ -56,6 +95,8 @@ quarto render talk.qmd --to uol-dark-revealjs --output talk-dark.html      # dar
 
 Other useful classes:
 
+- `[text]{.accent}`, `[text]{.accent2}` and `[text]{.accent3}` give bold text in navy, red or green. On dark slides they switch to light blue, terracotta and light green.
+
 - `{.dark}` on any `##` slide makes it dark in the white theme.
 - `{.no-footer}` hides the footer line, number and logo on that slide.
 - `[text]{.source}` gives small grey text for sources and notes.
@@ -75,6 +116,7 @@ The template colours, if you want them in your own theme:
 | red `#B13C34` | second accent |
 | light blue `#A3B8E8` | main accent on dark slides |
 | terracotta `#E3967D` | second accent on dark slides |
+| green `#3E7D5A` / light green `#8FCBA5` | third accent (white / dark slides) |
 
 For the dark theme, a transparent plot background helps. Use `theme(plot.background = element_rect(fill = "transparent", colour = NA))`, with light text in your theme.
 
@@ -88,8 +130,6 @@ Either of these works. Both keep the backgrounds, footer and fonts.
    ```bash
    npx decktape reveal --size 1920x1080 talk.html talk.pdf
    ```
-
-There is no PowerPoint output. This design can't be reproduced in `.pptx`.
 
 ## Changing the design
 
