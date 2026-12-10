@@ -1,0 +1,317 @@
+// ---------------------------------------------------------------------------
+// UoL slides: layout rules. Colours come from CSS variables, so one set of
+// rules serves white slides, dark slides and the fully dark theme.
+// ---------------------------------------------------------------------------
+
+@mixin uol-light-vars {
+  --uol-bg: #{$uol-paper};
+  --uol-fg: #{$uol-ink};
+  --uol-muted: #{$uol-grey};
+  --uol-soft: #{$uol-grey};
+  --uol-accent: #{$uol-navy};
+  --uol-accent2: #{$uol-red};
+  --uol-tint: #{$uol-tint};
+  --uol-rule: #{$uol-ink};
+  --uol-marker2: #{$uol-slate};
+  --uol-quote: #{$uol-lavender};
+  --uol-tag-fg: #{$uol-paper};
+  --uol-shot-border: #D5D7DC;
+  --uol-logo: #{$uol-logo-black};
+}
+@mixin uol-dark-vars {
+  --uol-bg: #{$uol-night};
+  --uol-fg: #{$uol-night-ink};
+  --uol-muted: #{$uol-night-grey};
+  --uol-soft: #{$uol-night-soft};
+  --uol-accent: #{$uol-blue-light};
+  --uol-accent2: #{$uol-terracotta};
+  --uol-tint: #{$uol-night-tint};
+  --uol-rule: #{$uol-night-ink};
+  --uol-marker2: #{$uol-night-grey};
+  --uol-quote: #4A5268;
+  --uol-tag-fg: #{$uol-night};
+  --uol-shot-border: #3A3D44;
+  --uol-logo: #{$uol-logo-white};
+}
+
+:root { --uol-night: #{$uol-night}; }
+.reveal {
+  @if $uol-mode == dark { @include uol-dark-vars; } @else { @include uol-light-vars; }
+}
+.reveal .slides section.uol-dark-slide { @include uol-dark-vars; }
+
+// --- Slide frame ------------------------------------------------------------
+.reveal .slides section.slide,
+.reveal .slides section.quarto-title-block {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 76px $uol-margin-x 150px;
+  color: var(--uol-fg);
+  text-align: left;
+}
+.reveal .slides section h1,
+.reveal .slides section h2,
+.reveal .slides section h3,
+.reveal .slides section h4 { color: var(--uol-fg); text-align: left; }
+.reveal .slides section h2 { font-size: $uol-h2-size; line-height: 1.1; margin: 0 0 64px; }
+.reveal .slides section h3 { font-size: 60px; line-height: 1.15; margin: 0 0 28px; }
+.reveal .slides section p { margin: 0 0 28px; }
+.reveal .slides section strong { font-weight: 700; color: var(--uol-accent); }
+.reveal .slides section .accent { color: var(--uol-accent); font-weight: 700; }
+.reveal .slides section .accent2 { color: var(--uol-accent2); font-weight: 700; }
+.reveal .slides section .muted { color: var(--uol-muted); }
+.reveal .slides section .small { font-size: 0.8em; }
+.reveal .slides section .source,
+.reveal .slides section .credit { font-size: 24px; line-height: 1.3; color: var(--uol-muted); }
+.reveal .slides section a { color: var(--uol-accent); }
+
+// --- Bulleted lists: round dots ----------------------------------------------
+.reveal .slides section ul { list-style: none; margin: 0; padding: 0; }
+.reveal .slides section ul > li { position: relative; padding-left: 50px; margin: 0 0 30px; }
+.reveal .slides section ul > li::before {
+  content: ""; position: absolute; left: 0; top: calc(0.7em - 8px);
+  width: 16px; height: 16px; border-radius: 50%; background: var(--uol-accent);
+}
+.reveal .slides section ul ul { margin-top: 18px; }
+.reveal .slides section ul ul > li { font-size: 0.85em; color: var(--uol-muted); padding-left: 40px; margin-bottom: 16px; }
+.reveal .slides section ul ul > li::before {
+  width: 10px; height: 10px; top: calc(0.7em - 7px);
+  background: transparent; border: 2px solid var(--uol-marker2);
+}
+.reveal .slides section li > p { margin: 0; }
+
+// --- Numbered lists: filled circles -------------------------------------------
+.reveal .slides section ol { list-style: none; margin: 0; padding: 0; counter-reset: uol-ol; }
+.reveal .slides section ol > li {
+  counter-increment: uol-ol; position: relative;
+  padding-left: 112px; margin: 0 0 52px; min-height: 72px;
+}
+.reveal .slides section ol > li::before {
+  content: counter(uol-ol); position: absolute; left: 0; top: calc(0.7em - 36px);
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--uol-fg); color: var(--uol-bg);
+  font-family: $uol-heading-font; font-weight: 700; font-size: 42px; line-height: 72px; text-align: center;
+}
+
+// --- Footer: line + posterior, then slide number and logo underneath ---------
+.reveal .slides section .uol-footer {
+  position: absolute; left: $uol-margin-x; right: $uol-margin-x; top: $uol-rule-top;
+  height: 0; pointer-events: none; z-index: 5;
+}
+.reveal .slides section .uol-footer .uol-rule {
+  position: absolute; left: 0; right: 119px; top: 0; height: 2px; background: var(--uol-rule);
+}
+.reveal .slides section .uol-footer .uol-posterior {
+  position: absolute; right: 0; top: -53px; width: 119px; height: 57px;
+  background: var(--uol-rule);
+  -webkit-mask: $uol-posterior center / 100% 100% no-repeat;
+  mask: $uol-posterior center / 100% 100% no-repeat;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.reveal .slides section .uol-footer .uol-meta {
+  position: absolute; right: 0; top: 20px; display: flex; align-items: center; gap: 28px;
+}
+.reveal .slides section .uol-footer .uol-num {
+  font-family: $uol-body-font; font-size: 24px; line-height: 1; font-weight: 700; color: var(--uol-fg);
+}
+.reveal .slides section .uol-footer .uol-logo,
+.reveal .slides section .uol-title-logo {
+  background: var(--uol-logo) center / contain no-repeat;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.reveal .slides section .uol-footer .uol-logo { width: 153px; height: 52px; }
+.reveal .slides section.no-footer .uol-footer { display: none; }
+
+// --- Title slide ---------------------------------------------------------------
+.reveal .slides section.quarto-title-block { padding: 60px 110px; }
+.reveal .slides section.quarto-title-block .uol-title-inner {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.reveal .slides section.quarto-title-block h1.title {
+  font-size: 150px; line-height: 1.05; margin: 0; max-width: 1700px; text-align: center; color: var(--uol-fg);
+}
+.reveal .slides section.quarto-title-block .subtitle { font-size: 50px; line-height: 1.3; margin: 28px 0 0; color: var(--uol-soft); }
+.reveal .slides section.quarto-title-block .author { font-size: 68px; line-height: 1.1; margin: 80px 0 0; color: var(--uol-fg); }
+.reveal .slides section.quarto-title-block .author + .author { margin-top: 12px; }
+.reveal .slides section.quarto-title-block .institute { font-size: 40px; line-height: 1.3; margin: 24px 0 0; color: var(--uol-soft); }
+.reveal .slides section.quarto-title-block .date { font-size: 34px; margin: 20px 0 0; color: var(--uol-muted); }
+.reveal .slides section.quarto-title-block .uol-title-logo { width: 353px; height: 120px; margin-top: 64px; }
+
+// --- Section divider (level-1 headings) ------------------------------------------
+.reveal .slides section.level1 h1 {
+  position: absolute; right: $uol-margin-x; top: 400px; width: 1450px; margin: 0;
+  font-size: 132px; line-height: 1.05; text-align: right;
+}
+.reveal .slides section.level1 .uol-part {
+  position: absolute; left: 220px; top: 300px; padding: 10px 22px;
+  background: var(--uol-accent); color: var(--uol-tag-fg);
+  font-family: $uol-heading-font; font-weight: 700; font-size: 36px; line-height: 1.2;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+// --- Closing slide ---------------------------------------------------------------
+.reveal .slides section.closing { padding-top: 250px; text-align: center; }
+.reveal .slides section.closing h2 { font-size: 180px; line-height: 1; text-align: center; margin: 0 0 32px; }
+.reveal .slides section.closing p { font-size: 40px; color: var(--uol-fg); }
+.reveal .slides section.closing p:first-of-type { font-size: 50px; color: var(--uol-soft); margin-bottom: 80px; }
+
+// --- Key message box --------------------------------------------------------------
+.reveal .slides section .keybox {
+  margin: 40px 0 0; padding: 44px 56px;
+  border-left: 12px solid var(--uol-accent); background: var(--uol-tint);
+}
+.reveal .slides section .keybox > :last-child { margin-bottom: 0; }
+.reveal .slides section .keybox ul > li { font-size: 46px; margin-bottom: 18px; }
+.reveal .slides section .keybox ul > li::before { background: var(--uol-fg); width: 14px; height: 14px; top: calc(0.7em - 7px); }
+.reveal .slides section .label {
+  display: block; font-size: 26px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--uol-accent); margin-bottom: 20px;
+}
+.reveal .slides section .keybox.takeaway { font-weight: 700; font-size: 52px; line-height: 1.28; }
+
+// --- Text panel (beside a figure) -----------------------------------------------------
+.reveal .slides section .panel {
+  box-sizing: border-box; padding: 52px 56px; border-radius: 8px; background: var(--uol-tint); font-size: 44px;
+}
+.reveal .slides section .panel .panel-title,
+.reveal .slides section .panel h3 {
+  display: block; font-family: $uol-heading-font; font-weight: 700; font-size: 52px; line-height: 1.15;
+  color: var(--uol-accent); margin-bottom: 28px;
+}
+
+// --- Big number -------------------------------------------------------------------
+.reveal .slides section .bignumber {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 96px; align-items: center; margin-top: 140px;
+}
+.reveal .slides section .bignumber > p:first-child { grid-row: 1 / span 6; margin: 0; }
+.reveal .slides section .bignumber .number {
+  font-family: $uol-heading-font; font-weight: 700; font-size: 320px; line-height: 0.95; color: var(--uol-accent);
+}
+.reveal .slides section .bignumber > p:nth-child(2) { font-size: 64px; line-height: 1.25; }
+.reveal .slides section .bignumber > p:nth-child(n+3) { font-size: 44px; color: var(--uol-muted); }
+.reveal .slides section .bignumber strong { color: var(--uol-accent2); }
+
+// --- Quote --------------------------------------------------------------------------
+.reveal .slides section.quote { padding-top: 270px; }
+.reveal .slides section blockquote {
+  position: relative; width: auto; margin: 0; padding: 0 0 0 140px; max-width: 1580px;
+  background: none; border: 0; box-shadow: none;
+  font-size: 68px; line-height: 1.3; font-weight: 300; font-style: italic; color: var(--uol-fg);
+}
+.reveal .slides section blockquote::before {
+  content: "\201C"; position: absolute; left: -10px; top: -170px;
+  font-family: $uol-heading-font; font-weight: 700; font-style: normal; font-size: 320px; line-height: 1;
+  color: var(--uol-quote);
+}
+.reveal .slides section blockquote p { margin: 0 0 56px; }
+.reveal .slides section blockquote strong { font-style: normal; }
+.reveal .slides section blockquote .attribution { font-size: 40px; font-style: normal; font-weight: 400; color: var(--uol-muted); }
+
+// --- Columns, figures, images ---------------------------------------------------------
+.reveal .slides section .columns { display: flex; gap: 64px; align-items: flex-start; }
+.reveal .slides section .columns > .column { flex: 1 1 auto; min-width: 0; }
+.reveal .slides section img { border-radius: 6px; }
+.reveal .slides section figure { margin: 0; }
+.reveal .slides section figure > p { margin: 0; }
+.reveal .slides section figcaption,
+.reveal .slides section .caption { font-size: 28px; line-height: 1.3; color: var(--uol-muted); text-align: left; margin-top: 10px; }
+.reveal .slides section .cell-output-display img,
+.reveal .slides section .cell img { border-radius: 0; }
+.reveal .slides section img.fill { width: 100% !important; object-fit: cover; }
+
+// Image grid: ::: {.image-grid} (2 columns), add .cols-3 or .cols-4
+.reveal .slides section .image-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px;
+}
+.reveal .slides section .image-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.reveal .slides section .image-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.reveal .slides section .image-grid .quarto-figure,
+.reveal .slides section .image-grid > p { margin: 0; }
+.reveal .slides section .image-grid img {
+  display: block; width: 100%; height: var(--img-h, 300px); max-width: none; max-height: none; object-fit: cover; margin: 0;
+}
+.reveal .slides section .image-grid figcaption { font-size: 30px; color: var(--uol-muted); }
+.reveal .slides section .image-grid figcaption strong { font-family: $uol-heading-font; color: var(--uol-accent); }
+
+// Image on the left half of the slide: ## Title {.image-left} + ![](x.jpg){.side-image}
+.reveal .slides section.image-left { padding-left: 976px; }
+.reveal .slides section.image-left .uol-footer { left: 976px; }
+.reveal .slides section.image-left img.side-image {
+  position: absolute; left: 0; top: 0; width: 880px !important; height: 1080px !important;
+  max-width: none; max-height: none; margin: 0; object-fit: cover; border-radius: 0;
+}
+.reveal .slides section.image-left p:has(> img.side-image) { margin: 0; }
+.reveal .slides section.image-left .credit { position: absolute; left: 40px; bottom: 36px; color: #FFFFFF; font-size: 22px; }
+
+// Full-bleed image: ## Title {.fullbleed background-image="x.jpg"}
+.reveal .slides section.fullbleed::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, rgba(24,25,29,0.92) 0%, rgba(24,25,29,0.6) 38%, rgba(24,25,29,0) 70%);
+}
+.reveal .slides section.fullbleed .uol-bottom { position: absolute; left: $uol-margin-x; bottom: 170px; width: 1300px; }
+.reveal .slides section.fullbleed h2 { font-size: 96px; line-height: 1.05; margin: 0 0 16px; color: #FFFFFF; }
+.reveal .slides section.fullbleed p { font-size: 44px; line-height: 1.3; color: #E3E0DA; margin: 0; }
+.reveal .slides section.fullbleed .credit { position: absolute; right: $uol-margin-x; bottom: 170px; color: #C9C6C0; font-size: 22px; }
+
+// Paper screenshot: ![](paper.png){.paper-shot}
+.reveal .slides section img.paper-shot {
+  display: block; width: 100%; max-width: none; max-height: 690px; object-fit: contain; object-position: top left;
+  background: #FFFFFF; border: 1px solid var(--uol-shot-border); border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+.reveal .slides section .citation { display: block; font-size: 28px; line-height: 1.35; color: var(--uol-muted); margin-top: 28px; }
+
+// --- Code -----------------------------------------------------------------------------
+.reveal .slides section div.sourceCode,
+.reveal .slides section pre {
+  background: $uol-code-bg; border: 0; border-radius: 8px; box-shadow: none; margin: 0 0 24px;
+}
+.reveal .slides section pre { width: 100%; }
+.reveal .slides section pre code,
+.reveal .slides section div.sourceCode pre code {
+  padding: 32px 36px; font-family: $uol-code-font; font-size: 26px; line-height: 1.55;
+  color: #E3E0DA; background: transparent; max-height: 660px;
+}
+.reveal .slides section code { font-family: $uol-code-font; }
+.reveal .slides section p code, .reveal .slides section li code { font-size: 0.85em; color: var(--uol-accent2); background: none; }
+.reveal .slides section pre code span { color: #E3E0DA; }
+.reveal .slides section pre code span.fu { color: $uol-blue-light; }
+.reveal .slides section pre code span.st,
+.reveal .slides section pre code span.ch { color: $uol-terracotta; }
+.reveal .slides section pre code span.dv,
+.reveal .slides section pre code span.fl,
+.reveal .slides section pre code span.cn,
+.reveal .slides section pre code span.bu { color: $uol-lavender; }
+.reveal .slides section pre code span.kw,
+.reveal .slides section pre code span.cf { color: #C9A9E0; font-weight: 400; }
+.reveal .slides section pre code span.co { color: #7C818A; font-style: italic; }
+.reveal .slides section pre code span.at,
+.reveal .slides section pre code span.va,
+.reveal .slides section pre code span.ot,
+.reveal .slides section pre code span.op,
+.reveal .slides section pre code span.sc { color: #E3E0DA; }
+.reveal .slides section .cell-output pre code { color: #CFCCC6; }
+
+// --- Tables ---------------------------------------------------------------------------
+.reveal .slides section table { font-size: 36px; border-collapse: collapse; }
+.reveal .slides section table th { border-bottom: 2px solid var(--uol-fg); color: var(--uol-fg); }
+.reveal .slides section table td { border-bottom: 1px solid var(--uol-tint); }
+
+// --- PDF export: keep the footer and backgrounds -------------------------------------------
+.reveal.print-pdf .slides section .uol-footer { display: block; }
+
+// --- Small helpers ------------------------------------------------------------------------
+.reveal .slides section h2:empty,
+.reveal .slides section.no-title > h2 { display: none; }
+.reveal .slides section.paper ul > li { font-size: 46px; margin-bottom: 26px; }
+.reveal .slides section .keybox.takeaway .label { font-size: 26px; }
+
+// --- PDF export (?print-pdf): reveal.js resets slide padding, so restore it -------------------
+html.print-pdf .reveal .slides section.slide { padding: 76px $uol-margin-x 150px !important; }
+html.print-pdf .reveal .slides section.quarto-title-block { padding: 60px 110px !important; }
+html.print-pdf .reveal .slides section.closing { padding-top: 250px !important; }
+html.print-pdf .reveal .slides section.quote { padding-top: 270px !important; }
+html.print-pdf .reveal .slides section.image-left { padding-left: 976px !important; }
+
+// Divs that contain a heading become <section> elements; keep them from acting like slides
+.reveal .slides section.slide section { height: auto; padding: 0; }

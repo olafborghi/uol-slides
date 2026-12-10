@@ -1,0 +1,67 @@
+// ---------------------------------------------------------------------------
+// UoL slides: colours, fonts and sizes
+// Edit the values in this file to change the look of every deck.
+// $uol-mode is set to `light` or `dark` by the theme file that imports this.
+// ---------------------------------------------------------------------------
+
+// Palette 60 (ltc-color-palettes), tuned to sit with the University of London crest
+$uol-navy:        #2D4684 !default;  // main accent on white slides
+$uol-red:         #B13C34 !default;  // second accent on white slides
+$uol-blue-light:  #A3B8E8 !default;  // main accent on dark slides
+$uol-terracotta:  #E3967D !default;  // second accent on dark slides
+$uol-slate:       #5F708B !default;  // second-level bullets on white slides
+$uol-lavender:    #B6BECD !default;  // quote mark on white slides
+
+// Neutrals
+$uol-paper:       #FFFFFF !default;  // white slide background
+$uol-ink:         #191919 !default;  // text on white slides
+$uol-grey:        #555555 !default;  // secondary text on white slides
+$uol-tint:        #EEF0F6 !default;  // key-message box and panels on white slides
+$uol-night:       #18191D !default;  // dark slide background
+$uol-night-ink:   #F4F2EE !default;  // text on dark slides
+$uol-night-soft:  #E3E0DA !default;  // institute line on the title slide
+$uol-night-grey:  #B5B8BD !default;  // secondary text on dark slides
+$uol-night-tint:  #262930 !default;  // key-message box and panels on dark slides
+$uol-code-bg:     #101114 !default;  // code panels (both themes)
+
+// Type
+$uol-heading-font: "News Cycle", "Lato", "Helvetica Neue", Arial, sans-serif !default;
+$uol-body-font:    "Lato", "Helvetica Neue", Arial, sans-serif !default;
+$uol-code-font:    "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace !default;
+
+// Sizes are in slide pixels on a 1920 x 1080 slide (2 px = 1 pt)
+$uol-body-size:    52px !default;   // 26 pt
+$uol-h2-size:      88px !default;   // slide titles, 44 pt
+$uol-margin-x:     120px !default;  // left and right margin
+$uol-rule-top:     968px !default;  // position of the footer line
+
+// --- Quarto / reveal.js variables -----------------------------------------
+$font-family-sans-serif: $uol-body-font;
+$font-family-monospace: $uol-code-font;
+$presentation-heading-font: $uol-heading-font;
+$presentation-heading-font-weight: 700;
+$presentation-heading-text-transform: none;
+$presentation-heading-letter-spacing: normal;
+$presentation-heading-line-height: 1.1;
+$presentation-font-size-root: $uol-body-size;
+$presentation-line-height: 1.4;
+$presentation-h1-font-size: 132px;
+$presentation-h2-font-size: $uol-h2-size;
+$presentation-h3-font-size: 60px;
+$presentation-h4-font-size: $uol-body-size;
+$presentation-block-margin: 28px;
+$code-block-font-size: 26px;
+$code-block-bg: $uol-code-bg;
+$code-block-border-color: transparent;
+
+$body-bg: $uol-paper;
+$body-color: $uol-ink;
+$link-color: $uol-navy;
+@if $uol-mode == dark {
+  $body-bg: $uol-night;
+  $body-color: $uol-night-ink;
+  $link-color: $uol-blue-light;
+}
+$presentation-heading-color: $body-color;
+$text-muted: if($uol-mode == dark, $uol-night-grey, $uol-grey);
+$code-color: if($uol-mode == dark, $uol-terracotta, $uol-red);

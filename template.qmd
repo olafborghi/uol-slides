@@ -1,0 +1,269 @@
+---
+title: "Deaf to [Facts]{.accent}, Open to [Lies?]{.accent2}"
+author: "Olaf Borghi"
+institute: "Centre for the Politics of Feelings · School of Advanced Study"
+format: uol-revealjs          # white content slides with dark title/section/closing slides
+# format: uol-dark-revealjs   # fully dark version
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+
+# Example data for the figure slides. Replace with your own.
+persuasion <- data.frame(
+  message  = factor(rep(c("Facts", "Arguments", "Emotion", "Misinformation"), 2),
+                    levels = rev(c("Facts", "Arguments", "Emotion", "Misinformation"))),
+  target   = rep(c("Self", "Others"), each = 4),
+  estimate = c(5.6, 5.1, 2.6, 1.9, 4.2, 4.4, 5.3, 5.0)
+)
+persuasion$lo <- persuasion$estimate - 0.3
+persuasion$hi <- persuasion$estimate + 0.3
+
+repetition <- data.frame(
+  exposures = rep(0:5, 2),
+  claim     = rep(c("Accurate", "False"), each = 6),
+  belief    = c(52, 58, 63, 67, 70, 72, 18, 27, 35, 41, 46, 49)
+)
+
+# Template colours, if you want them in your own ggplot theme
+uol_navy <- "#2D4684"
+uol_red  <- "#B13C34"
+```
+
+# What people believe about persuasion
+
+<!-- Level-1 headings (#) become dark section dividers, labelled "Part 1", "Part 2", ...
+     To change the label: # Title {label="Story 1"} -->
+
+## Why folk beliefs matter
+
+- People hold intuitive theories about **who** can be persuaded, and **how**
+- Most believe **others** are more easily misled than they are
+  - A second-level point: smaller, grey, hollow bullet
+- These beliefs shape whether citizens join a debate or withdraw from it
+
+## Three questions
+
+1. What do people believe about **how persuasion works**?
+2. Do they judge **themselves** and **others** differently?
+3. What does that mean for **democratic deliberation**?
+
+## Take-away message
+
+- Folk beliefs about persuasion are *asymmetric*: we trust our own judgement and doubt everyone else's
+
+::: {.keybox}
+This makes people **less willing to deliberate** with those who disagree
+
+- Opponents are seen as misled, not persuadable
+- Arguments feel pointless before they start
+:::
+
+## {.no-title}
+
+::: {.bignumber}
+[47%]{.number}
+
+of people think **others** are easily swayed by false claims
+
+Only a small minority say the same about themselves
+
+[Source: [study, year]]{.source}
+:::
+
+## {.quote}
+
+> People do not only weigh evidence; they also hold beliefs about how evidence works on **everyone else**.
+>
+> [— [Author name], [Source, year]]{.attribution}
+
+# The evidence {label="Part 2"}
+
+## Self versus others
+
+:::: {.columns}
+::: {.column width="36%"}
+- We see **ourselves** as moved by facts
+- We see [others]{.accent2} as moved by emotion and lies
+:::
+
+::: {.column width="64%"}
+```{r}
+#| fig-width: 6.4
+#| fig-height: 3.6
+ggplot(persuasion, aes(estimate, message, colour = target)) +
+  geom_pointrange(aes(xmin = lo, xmax = hi),
+                  position = position_dodge(width = 0.5), linewidth = 1.1, size = 0.9) +
+  scale_colour_manual(values = c(Self = uol_navy, Others = uol_red), name = NULL) +
+  scale_x_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(x = "Perceived persuasiveness (1–7)", y = NULL) +
+  theme_minimal(base_size = 20) +  # replace with your own theme
+  theme(legend.position = "top", legend.justification = "left",
+        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
+[Example data · means with 95% CIs]{.source}
+:::
+::::
+
+## What the figure shows
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.panel}
+[A gap between self and others]{.panel-title}
+
+We think facts persuade us, but emotion persuades others.
+
+The gap is largest for misinformation.
+:::
+:::
+
+::: {.column width="58%"}
+```{r}
+#| fig-width: 5.9
+#| fig-height: 4.2
+ggplot(persuasion, aes(estimate, message, colour = target)) +
+  geom_pointrange(aes(xmin = lo, xmax = hi),
+                  position = position_dodge(width = 0.5), linewidth = 1.1, size = 0.9) +
+  scale_colour_manual(values = c(Self = uol_navy, Others = uol_red), name = NULL) +
+  scale_x_continuous(limits = c(1, 7), breaks = 1:7) +
+  labs(x = "Persuasiveness (1–7)", y = NULL) +
+  theme_minimal(base_size = 20) +
+  theme(legend.position = "top", legend.justification = "left",
+        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
+:::
+::::
+
+## Repetition raises belief
+
+[Belief in claim (%), by number of exposures]{.muted}
+
+```{r}
+ggplot(repetition, aes(exposures, belief, colour = claim)) +
+  geom_ribbon(aes(ymin = belief - 5, ymax = belief + 5, fill = claim), colour = NA, alpha = 0.13) +
+  geom_line(linewidth = 1.4) +
+  geom_point(size = 3.5) +
+  annotate("text", x = 5.12, y = c(72, 49), label = c("Accurate", "False"),
+           colour = c(uol_navy, uol_red), hjust = 0, size = 7, fontface = "bold") +
+  scale_colour_manual(values = c(Accurate = uol_navy, False = uol_red), guide = "none") +
+  scale_fill_manual(values = c(Accurate = uol_navy, False = uol_red), guide = "none") +
+  scale_y_continuous(limits = c(0, 100), labels = function(x) paste0(x, "%")) +
+  scale_x_continuous(breaks = 0:5, expand = expansion(mult = c(0.02, 0.22))) +
+  labs(x = "Number of exposures", y = NULL) +
+  theme_minimal(base_size = 20) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank())
+```
+
+## From R code to figure
+
+```{r}
+#| echo: true
+#| output-location: column
+#| fig-width: 5
+#| fig-height: 4.2
+ggplot(persuasion,
+       aes(estimate, message,
+           colour = target)) +
+  geom_pointrange(
+    aes(xmin = lo, xmax = hi),
+    position = position_dodge(0.5)) +
+  scale_colour_manual(values = c(
+    Self = uol_navy, Others = uol_red)) +
+  labs(x = "Persuasiveness (1–7)",
+       y = NULL, colour = NULL) +
+  theme_minimal(base_size = 20) +
+  theme(legend.position = "top")
+```
+
+## A paper in one slide {.paper}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](images/paper.png){.paper-shot}
+:::
+
+::: {.column width="50%"}
+- **Question:** what the paper asks
+- **Design:** sample and method in one line
+- **Finding:** the main result
+- **Why it matters** for this lecture
+
+[Author, A., & Author, B. (Year). Title of the paper. *Journal*, 12(3), 45–67.]{.citation}
+:::
+::::
+
+# Images {label="Part 3"}
+
+## A town hall the night before the vote {.fullbleed background-image="images/photo-5.jpg"}
+
+One line on what to look at in this image
+
+[Photo: [credit]]{.credit}
+
+## Everyday deliberation {.image-left}
+
+![](images/photo-1.jpg){.side-image}
+
+- Most political talk happens between friends and family
+- Beliefs about others decide who speaks up
+
+[Photo: [credit]]{.credit}
+
+## Where persuasion happens
+
+::: {.image-grid style="--img-h: 290px;"}
+![**Television**](images/photo-1.jpg)
+
+![**Social media**](images/photo-2.jpg)
+
+![**Conversation**](images/photo-3.jpg)
+
+![**Public meetings**](images/photo-4.jpg)
+:::
+
+## One image, full width
+
+![](images/photo-6.jpg){.fill}
+
+[Source: [credit]]{.source}
+
+## Three routes to a changed mind
+
+::: {.image-grid .cols-3 style="--img-h: 440px;"}
+![**Facts** · Evidence and data](images/photo-4.jpg)
+
+![**Arguments** · Reasons and logic](images/photo-2.jpg)
+
+![[Appeals]{.accent2} · Emotion and identity](images/photo-5.jpg)
+:::
+
+## Same message, two audiences
+
+:::: {.columns}
+::: {.column width="64%"}
+::: {.image-grid style="--img-h: 500px;"}
+![**Trusts the source**](images/photo-1.jpg)
+
+![**Doubts the source**](images/photo-6.jpg)
+:::
+:::
+
+::: {.column width="36%"}
+::: {.keybox .takeaway}
+[Takeaway]{.label}
+We trust our own judgement and doubt everyone else's
+:::
+:::
+::::
+
+## Thank you {.closing}
+
+Questions and discussion
+
+[your email] · [your website] · [link to slides]
