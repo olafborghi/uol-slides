@@ -1,4 +1,4 @@
-*.html
-*_files/
+/*.html
+/*_files/
+/*.pdf
 .quarto/
-*.pdf

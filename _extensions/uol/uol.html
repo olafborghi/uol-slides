@@ -1,0 +1,62 @@
+<script>
+// UoL slides: adds the footer (line, posterior, slide number, logo) to every slide,
+// marks title, section, closing and full-bleed slides as dark, and labels sections.
+(function () {
+  var slides = document.querySelectorAll('.reveal .slides section.slide, .reveal .slides section.quarto-title-block');
+  var dark = getComputedStyle(document.documentElement).getPropertyValue('--uol-night').trim() || '#18191D';
+  var part = 0;
+
+  slides.forEach(function (s, i) {
+    var cls = s.classList;
+    var isTitle = s.classList.contains('quarto-title-block') || s.id === 'title-slide';
+    var isSection = cls.contains('level1') && !isTitle;
+    var isDark = isTitle || isSection || cls.contains('closing') || cls.contains('dark') || cls.contains('fullbleed');
+
+    // Our layouts handle their own vertical placement
+    cls.remove('center');
+
+    if (isDark) {
+      cls.add('uol-dark-slide');
+      if (!s.hasAttribute('data-background-image') && !s.hasAttribute('data-background-color') &&
+          !s.hasAttribute('data-background-video') && !s.hasAttribute('data-background-iframe')) {
+        s.setAttribute('data-background-color', dark);
+      }
+    }
+
+    if (isSection) {
+      part += 1;
+      var tag = document.createElement('span');
+      tag.className = 'uol-part';
+      tag.textContent = s.getAttribute('data-label') || ('Part ' + part);
+      s.insertBefore(tag, s.firstChild);
+    }
+
+    if (cls.contains('fullbleed')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'uol-bottom';
+      Array.prototype.slice.call(s.children).forEach(function (c) {
+        if (!c.classList.contains('credit') && !(c.querySelector && c.querySelector('.credit') && c.children.length === 1)) {
+          wrap.appendChild(c);
+        }
+      });
+      s.appendChild(wrap);
+    }
+
+    // The side image on .image-left slides is sized by the theme, not stretched by reveal.js
+    s.querySelectorAll('img.side-image').forEach(function (im) { im.classList.remove('r-stretch'); });
+
+    if (isTitle) return;
+    var f = document.createElement('div');
+    f.className = 'uol-footer';
+    f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = '<div class="uol-rule"></div><div class="uol-posterior"></div>' +
+      '<div class="uol-meta"><span class="uol-num">' + (i + 1) + '</span><span class="uol-logo"></span></div>';
+    s.appendChild(f);
+  });
+
+  function sync() { if (window.Reveal && Reveal.sync) { Reveal.sync(); Reveal.layout(); } }
+  if (window.Reveal) {
+    if (Reveal.isReady && Reveal.isReady()) sync(); else Reveal.on('ready', sync);
+  }
+})();
+</script>
