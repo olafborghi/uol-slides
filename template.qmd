@@ -4,6 +4,7 @@ author: "Olaf Borghi"
 institute: "Centre for the Politics of Feelings · School of Advanced Study"
 format: uol-revealjs          # white content slides with dark title/section/closing slides
 # format: uol-dark-revealjs   # fully dark version
+# footer: "POL101 · Week 3"   # optional small text under the footer line
 execute:
   echo: false
   warning: false
@@ -63,6 +64,18 @@ This makes people **less willing to deliberate** with those who disagree
 - Opponents are seen as misled, not persuadable
 - Arguments feel pointless before they start
 :::
+
+## Why share open data?
+
+[Reputation matters in academia]{.box .light}
+
+[Hiring]{.box} [Promotion]{.box} [Citations]{.box}
+
+[Control the narrative about your research]{.box .red .large .sp-before}
+
+## {.statement}
+
+Most of what people believe about persuasion is about **other people**
 
 ## {.no-title}
 
@@ -181,6 +194,24 @@ ggplot(persuasion,
   theme(legend.position = "top")
 ```
 
+## Things to keep in mind
+
+::: {.callout-note}
+## Data
+Waves 1 and 2 are pooled unless stated otherwise.
+:::
+
+::: {.callout-warning}
+## Caution
+The 11–15 samples come from two countries only.
+:::
+
+Small print goes in a footnote^[Footnotes and `::: aside` blocks sit just above the footer line.] or an aside.
+
+::: aside
+Asides are for sources or side remarks.
+:::
+
 ## A paper in one slide {.paper}
 
 :::: {.columns}
@@ -194,7 +225,7 @@ ggplot(persuasion,
 - **Finding:** the main result
 - **Why it matters** for this lecture
 
-[Author, A., & Author, B. (Year). Title of the paper. *Journal*, 12(3), 45–67.]{.citation}
+[Author, A., & Author, B. (Year). Title of the paper. *Journal*, 12(3), 45–67.]{.paper-ref}
 :::
 ::::
 
@@ -267,3 +298,7 @@ We trust our own judgement and doubt everyone else's
 Questions and discussion
 
 [your email] · [your website] · [link to slides]
+
+## Extra analysis {visibility="uncounted"}
+
+Backup slides after the closing slide get no slide number, so the count matches your talk.

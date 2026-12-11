@@ -1,16 +1,35 @@
 <script>
 // UoL slides: adds the footer (line, posterior, slide number, logo) to every slide,
-// marks title, section, closing and full-bleed slides as dark, and labels sections.
+// marks title, section, closing and full-bleed slides as dark, labels sections,
+// and sets up statement slides.
 (function () {
   var slides = document.querySelectorAll('.reveal .slides section.slide, .reveal .slides section.quarto-title-block');
   var dark = getComputedStyle(document.documentElement).getPropertyValue('--uol-night').trim() || '#18191D';
   var part = 0;
+  var count = 0;
 
-  slides.forEach(function (s, i) {
+  // Text from Quarto's `footer:` option is shown small, under the footer line on the left
+  var globalFooter = document.querySelector('.reveal .footer-default, .reveal > .footer');
+  var globalFooterHTML = globalFooter ? globalFooter.innerHTML.trim() : '';
+
+  function moveChildren(s, wrapClass, keep) {
+    var wrap = document.createElement('div');
+    wrap.className = wrapClass;
+    Array.prototype.slice.call(s.children).forEach(function (c) {
+      if (!keep(c)) wrap.appendChild(c);
+    });
+    s.appendChild(wrap);
+    return wrap;
+  }
+
+  slides.forEach(function (s) {
     var cls = s.classList;
-    var isTitle = s.classList.contains('quarto-title-block') || s.id === 'title-slide';
+    var isTitle = cls.contains('quarto-title-block') || s.id === 'title-slide';
     var isSection = cls.contains('level1') && !isTitle;
     var isDark = isTitle || isSection || cls.contains('closing') || cls.contains('dark') || cls.contains('fullbleed');
+    var visibility = s.getAttribute('data-visibility');
+    var counted = visibility !== 'uncounted' && visibility !== 'hidden';
+    if (counted) count += 1;
 
     // Our layouts handle their own vertical placement
     cls.remove('center');
@@ -32,26 +51,43 @@
     }
 
     if (cls.contains('fullbleed')) {
-      var wrap = document.createElement('div');
-      wrap.className = 'uol-bottom';
-      Array.prototype.slice.call(s.children).forEach(function (c) {
-        if (!c.classList.contains('credit') && !(c.querySelector && c.querySelector('.credit') && c.children.length === 1)) {
-          wrap.appendChild(c);
-        }
+      moveChildren(s, 'uol-bottom', function (c) {
+        return c.classList.contains('credit') || (c.querySelector && c.querySelector('.credit') && c.children.length === 1);
       });
-      s.appendChild(wrap);
+    }
+
+    // Statement slide: content centred in the space between title and footer
+    if (cls.contains('statement')) {
+      var h2 = s.querySelector(':scope > h2');
+      var hasTitle = h2 && h2.textContent.trim() !== '' && !cls.contains('no-title');
+      var st = moveChildren(s, 'uol-statement', function (c) {
+        return c.tagName === 'H2' || c.tagName === 'ASIDE' || c.classList.contains('notes');
+      });
+      if (!hasTitle) st.classList.add('uol-statement-full');
     }
 
     // The side image on .image-left slides is sized by the theme, not stretched by reveal.js
     s.querySelectorAll('img.side-image').forEach(function (im) { im.classList.remove('r-stretch'); });
 
     if (isTitle) return;
+
+    // A slide can override the footer text with its own ::: footer block
+    var own = s.querySelector(':scope > .footer');
+    var footText = own ? own.innerHTML.trim() : globalFooterHTML;
+
     var f = document.createElement('div');
     f.className = 'uol-footer';
     f.setAttribute('aria-hidden', 'true');
     f.innerHTML = '<div class="uol-rule"></div><div class="uol-posterior"></div>' +
-      '<div class="uol-meta"><span class="uol-num">' + (i + 1) + '</span><span class="uol-logo"></span></div>';
+      (footText ? '<div class="uol-foot-text">' + footText + '</div>' : '') +
+      '<div class="uol-meta"><span class="uol-num">' + (counted ? count : '') + '</span><span class="uol-logo"></span></div>';
     s.appendChild(f);
+  });
+
+  // Numbered lists that continue after a break (e.g. 2., 3. in a fragment) keep their numbers
+  document.querySelectorAll('.reveal .slides ol[start]').forEach(function (ol) {
+    var start = parseInt(ol.getAttribute('start'), 10);
+    if (!isNaN(start)) ol.style.counterReset = 'uol-ol ' + (start - 1);
   });
 
   function sync() { if (window.Reveal && Reveal.sync) { Reveal.sync(); Reveal.layout(); } }

@@ -85,13 +85,19 @@ execute:
 | Text panel and figure | Same columns, with the text in `::: {.panel}`. Start it with `[Panel title]{.panel-title}` |
 | R figure | An R chunk on its own under `##`. The figure scales to fill the space |
 | R code and figure | Chunk options `#| echo: true` and `#| output-location: column` |
-| Paper screenshot | `## Title {.paper}`, then columns with `![](paper.png){.paper-shot}`, bullets and `[Reference]{.citation}` |
+| Paper screenshot | `## Title {.paper}`, then columns with `![](paper.png){.paper-shot}`, bullets and `[Reference]{.paper-ref}` |
 | Full-bleed image | `## Title {.fullbleed background-image="images/photo.jpg"}`, then one caption line and `[Photo: …]{.credit}` |
 | Image and text | `## Title {.image-left}`, then `![](images/photo.jpg){.side-image}` and bullets |
 | Image grid | `::: {.image-grid}` with one `![**Caption**](img.jpg)` per line. Add `.cols-3` or `.cols-4` for more columns. Set the image height with `style="--img-h: 300px;"` |
 | Single image | `![](images/photo.jpg){.fill}` fills the width under the title (cropped). Without `.fill`, the whole image is kept |
 | Title, images and takeaway | Image grid in a 64% column, and `::: {.keybox .takeaway}` with `[Takeaway]{.label}` in a 36% column |
 | Closing | `## Thank you {.closing}`, then a subtitle line and a contact line |
+| Statement | `## {.statement}` (or `## Title {.statement}`), then one or two sentences. They appear large and centred |
+| Boxes | `[Hiring]{.box}` for a filled box, `[text]{.box .light}` for a tinted one. Add `.red` or `.green` for the other accents and `.large` for size. Several boxes on one line sit side by side |
+| Callouts | Quarto's `::: {.callout-note}`, `.callout-tip` (green), `.callout-warning` / `.callout-important` (red). Start with `## Title` inside for a label |
+| Footnotes and asides | `text^[The footnote.]` or `::: aside` … `:::`. Both sit in small text just above the footer line |
+| References | Add `bibliography: refs.bib` to the header, cite with `[@key]`, and end with `## References` and `::: {#refs}` `:::` |
+| Backup slides | `## Title {visibility="uncounted"}` after the closing slide. These slides get no number, so the count matches the talk |
 
 Other useful classes:
 
@@ -101,8 +107,20 @@ Other useful classes:
 - `{.no-footer}` hides the footer line, number and logo on that slide.
 - `[text]{.source}` gives small grey text for sources and notes.
 - `[text]{.muted}` gives grey text at normal size.
+- `.medium`, `.large`, `.huge`, `.small` and `.tiny` change text size, for example `[Key point]{.large}`.
+- `.sp-before` and `.sp-after` add space above or below a block or box.
+- `{.centered}` on a slide centres everything except the title. On a `:::` block it centres only that block.
+- `{.small-code}` on a slide or block makes long code chunks smaller.
+- `footer: "POL101 · Week 3"` in the header puts small text under the footer line on every slide, which is handy for lectures. A slide can change it with its own `::: footer` block.
 
-Avoid `###` headings inside `:::` boxes. Quarto turns them into nested sections, which confuses reveal.js. Use `[text]{.panel-title}` or bold text instead.
+Avoid `###` headings inside `:::` boxes (callouts are the exception, where `##` gives the label). Quarto turns them into nested sections, which confuses reveal.js. Use `[text]{.panel-title}` or bold text instead.
+
+## Lectures and longer talks
+
+- **Timers for exercises:** the `countdown` R package works on these slides. Put `countdown::countdown(minutes = 5)` in a chunk.
+- **Drawing on slides:** add `chalkboard: true` under the format. Press `B` to draw. This doesn't work with `embed-resources: true`.
+- **Backup slides:** put them after the closing slide with `{visibility="uncounted"}`.
+- **Speaker notes:** use `::: {.notes}` on any slide and press `S` while presenting.
 
 ## R figures
 
