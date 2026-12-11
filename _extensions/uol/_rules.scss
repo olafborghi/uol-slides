@@ -208,7 +208,9 @@
 }
 .reveal .slides section blockquote p { margin: 0 0 56px; }
 .reveal .slides section blockquote strong { font-style: normal; }
-.reveal .slides section blockquote .attribution { font-size: 40px; font-style: normal; font-weight: 400; color: var(--uol-muted); }
+.reveal .slides section blockquote .attribution {
+  display: inline-block; font-size: 40px; line-height: 1.4; font-style: normal; font-weight: 400; color: var(--uol-muted);
+}
 
 // --- Columns, figures, images ---------------------------------------------------------
 .reveal .slides section .columns { display: flex; gap: 64px; align-items: flex-start; }
